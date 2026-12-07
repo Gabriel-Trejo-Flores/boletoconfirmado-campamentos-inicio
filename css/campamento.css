@@ -1,0 +1,1205 @@
+/* ==========================================================================
+   BOLETO CONFIRMADO - HOJA DE ESTILOS PARA LANDINGS DE CAMPAMENTOS
+   Mantiene la paleta oficial de boletoconfirmado.com:
+   - Base oscura: negro mate (#0a0a0a) y tarjetas oscuras (#141414)
+   - Base clara: blanco puro (#ffffff) y gris suave (#f8fafc)
+   - Acento principal: verde Boleto Confirmado (#25df74)
+   Y aplica colores representativos de cada academia en puntos clave
+   (Hero, tarjeta de ubicación y acentos sutiles) mediante data-theme.
+   ========================================================================== */
+
+:root {
+  /* Paleta oficial Boleto Confirmado */
+  --bc-black: #0a0a0a;
+  --bc-surface-dark: #141414;
+  --bc-surface-dark-2: #1b1b1f;
+  --bc-border-dark: #262626;
+  --bc-white: #ffffff;
+  --bc-gray-bg: #f8fafc;
+  --bc-border-light: #e5e7eb;
+  --bc-text-main: #0f172a;
+  --bc-text-muted: #52525b;
+  --bc-green: #25df74;
+  --bc-green-hover: #1ec966;
+  --bc-green-soft: #e9fdf1;
+  --bc-green-text: #0f6b36;
+  --bc-green-glow: 0 8px 24px rgba(37, 223, 116, 0.34);
+
+  /* Variables del evento (por defecto) */
+  --event-hero-bg: linear-gradient(135deg, #0b132b 0%, #1c2541 55%, #111827 100%);
+  --event-accent: #25df74;
+  --event-highlight: #0f172a;
+  --event-bar: linear-gradient(90deg, #25df74 0%, #16a34a 100%);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.16);
+  --max-width: 1200px;
+}
+
+/* --- ACENTOS REPRESENTATIVOS: FC BARCELONA --- */
+body[data-theme="barcelona"] {
+  --event-hero-bg: linear-gradient(135deg, #0b163d 0%, #182c6e 48%, #8e0c3c 100%);
+  --event-accent: #fdc52c;
+  --event-highlight: #a50044;
+  --event-bar: linear-gradient(90deg, #182c6e 0%, #a50044 65%, #fdc52c 100%);
+}
+
+/* --- ACENTOS REPRESENTATIVOS: PAQUITO NAVARRO (LISTO PARA SIGUIENTE ETAPA) --- */
+body[data-theme="paquito"] {
+  --event-hero-bg: linear-gradient(135deg, #0b1938 0%, #163066 55%, #e84e1b 100%);
+  --event-accent: #ff7a3d;
+  --event-highlight: #d94616;
+  --event-bar: linear-gradient(90deg, #0b1938 0%, #e84e1b 100%);
+}
+
+/* --- ACENTOS REPRESENTATIVOS: RAFA NADAL (LISTO PARA SIGUIENTE ETAPA) --- */
+body[data-theme="nadal"] {
+  --event-hero-bg: linear-gradient(135deg, #0c1c36 0%, #154366 55%, #d96b27 100%);
+  --event-accent: #f4a21c;
+  --event-highlight: #c25b1c;
+  --event-bar: linear-gradient(90deg, #0c1c36 0%, #d96b27 70%, #f4a21c 100%);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bc-white);
+  color: var(--bc-text-main);
+  line-height: 1.58;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.text-green {
+  color: var(--bc-green);
+}
+
+/* ==========================================================================
+   NAVBAR SUPERIOR (IDÉNTICA AL INICIO DE BOLETO CONFIRMADO)
+   ========================================================================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bc-black);
+  color: var(--bc-white);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 18px;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.back-hub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #e4e4e7;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.back-hub-link:hover {
+  background: rgba(37, 223, 116, 0.14);
+  border-color: var(--bc-green);
+  color: var(--bc-green);
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.04rem;
+  letter-spacing: -0.3px;
+  color: var(--bc-white);
+}
+
+.brand-ticket-icon {
+  width: 26px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--bc-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-ticket-icon svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--bc-white);
+  stroke-width: 2.8;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  list-style: none;
+}
+
+.nav-links a.nav-link {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #d4d4d8;
+  transition: color 0.2s ease;
+}
+
+.nav-links a.nav-link:hover {
+  color: var(--bc-green);
+}
+
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--bc-border-dark);
+  color: var(--bc-white);
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   BOTONES OFICIALES BOLETO CONFIRMADO
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 13px 24px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-pill {
+  border-radius: var(--radius-pill);
+}
+
+.btn-bc-green {
+  background: var(--bc-green);
+  color: #052e16;
+  box-shadow: var(--bc-green-glow);
+}
+
+.btn-bc-green:hover {
+  background: var(--bc-green-hover);
+  box-shadow: 0 10px 28px rgba(37, 223, 116, 0.42);
+}
+
+.btn-bc-dark {
+  background: var(--bc-black);
+  color: var(--bc-white);
+  border: 1px solid var(--bc-black);
+}
+
+.btn-bc-dark:hover {
+  background: var(--bc-green);
+  border-color: var(--bc-green);
+  color: #052e16;
+}
+
+.btn-outline-light {
+  background: rgba(10, 10, 10, 0.38);
+  color: var(--bc-white);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(6px);
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--bc-white);
+}
+
+.btn-sm {
+  padding: 9px 16px;
+  font-size: 0.82rem;
+}
+
+/* ==========================================================================
+   BLOQUE 1: HERO (COLORES REPRESENTATIVOS DEL EVENTO + CTAs BOLETO CONFIRMADO)
+   ========================================================================== */
+.camp-hero {
+  position: relative;
+  background: var(--event-hero-bg);
+  color: var(--bc-white);
+  padding: 82px 0 92px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.camp-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+/* Degradado sutil hacia negro en el borde inferior para unir con el bloque Bento */
+.camp-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 70px;
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0) 0%, rgba(10, 10, 10, 0.55) 100%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.hero-event-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(10, 10, 10, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(6px);
+  color: var(--event-accent);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 18px;
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 5.2vw, 3.85rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin-bottom: 18px;
+  text-shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 670px;
+  margin: 0 auto 32px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* ==========================================================================
+   BLOQUE 2 Y 3: FICHA RÁPIDA BENTO + GALERÍA (SOBRE NEGRO MATE OFICIAL)
+   ========================================================================== */
+.bento-section {
+  background: var(--bc-black);
+  padding: 54px 0 68px;
+  border-top: 3px solid transparent;
+  border-image: var(--event-bar) 1;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.65fr;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.bento-card {
+  background: var(--bc-white);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.bento-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bento-stack .bento-card {
+  flex: 1;
+  padding: 18px 20px;
+}
+
+.bento-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--bc-text-muted);
+  margin-bottom: 6px;
+}
+
+.bento-value {
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: var(--bc-black);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.bento-value.highlight {
+  color: var(--event-highlight);
+}
+
+.bento-sub {
+  font-size: 0.84rem;
+  color: var(--bc-text-muted);
+  margin-top: 6px;
+}
+
+.bento-location {
+  display: grid;
+  grid-template-columns: 1fr 1.18fr;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  align-items: stretch;
+}
+
+.bento-location-visual {
+  background: var(--event-hero-bg);
+  color: var(--bc-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  min-height: 165px;
+}
+
+.bento-location-visual svg {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+  stroke: var(--event-accent);
+}
+
+.bento-location-visual span {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.bento-location-info {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+/* Galería 4 fotos */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.gallery-item {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bc-surface-dark);
+  border: 1px solid var(--bc-border-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  text-align: center;
+  color: var(--bc-white);
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--bc-green);
+}
+
+.gallery-item img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-placeholder-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(37, 223, 116, 0.14);
+  color: var(--bc-green);
+  margin-bottom: 10px;
+}
+
+.gallery-placeholder-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+.gallery-placeholder-hint {
+  font-size: 0.76rem;
+  color: #a1a1aa;
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   BLOQUE 4: PRESENTACIÓN + 3 PILARES (ESTILO SECCIÓN OSCURA BOLETO CONFIRMADO)
+   ========================================================================== */
+.intro-section {
+  background: var(--bc-black);
+  color: var(--bc-white);
+  padding: 64px 0 80px;
+  border-top: 1px solid #1c1c20;
+}
+
+.intro-split {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 54px;
+}
+
+.section-heading-dark {
+  font-size: clamp(1.9rem, 3.8vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: var(--bc-white);
+  margin-bottom: 18px;
+}
+
+.intro-copy p {
+  font-size: 1rem;
+  color: #d4d4d8;
+  margin-bottom: 15px;
+}
+
+.intro-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.intro-photo-box {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-md);
+  background: var(--bc-surface-dark);
+  border: 1px solid var(--bc-border-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.intro-photo-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--event-bar);
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.pillar-card {
+  background: var(--bc-surface-dark);
+  border: 1px solid var(--bc-border-dark);
+  border-radius: var(--radius-md);
+  padding: 30px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 255px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.pillar-card:hover {
+  border-color: var(--bc-green);
+  transform: translateY(-3px);
+}
+
+.pillar-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--bc-green);
+  margin-bottom: 8px;
+}
+
+.pillar-card h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.22;
+  margin-bottom: 10px;
+  color: var(--bc-white);
+}
+
+.pillar-card p {
+  font-size: 0.92rem;
+  color: #a1a1aa;
+}
+
+/* ==========================================================================
+   BLOQUE 5: ¿QUÉ SE INCLUYE? (5 TARJETAS) + OPCIONES DE PAQUETE (FONDO BLANCO)
+   ========================================================================== */
+.includes-section {
+  background: var(--bc-white);
+  padding: 76px 0;
+}
+
+.section-title-light {
+  font-size: clamp(1.75rem, 3.3vw, 2.35rem);
+  font-weight: 800;
+  color: var(--bc-black);
+  letter-spacing: -0.025em;
+  margin-bottom: 30px;
+}
+
+.includes-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-bottom: 52px;
+}
+
+.include-card {
+  background: var(--bc-black);
+  color: var(--bc-white);
+  border-radius: var(--radius-md);
+  padding: 28px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 185px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.include-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--event-bar);
+}
+
+.include-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.include-card svg {
+  width: 42px;
+  height: 42px;
+  stroke: var(--bc-green);
+}
+
+.include-card span {
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.32;
+}
+
+/* Bloque de paquetes */
+.packages-box {
+  background: var(--bc-gray-bg);
+  border: 1px solid var(--bc-border-light);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+}
+
+.packages-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.packages-header h3 {
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--bc-black);
+}
+
+.packages-note {
+  font-size: 0.86rem;
+  color: var(--bc-text-muted);
+}
+
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.package-card {
+  background: var(--bc-white);
+  border: 1px solid var(--bc-border-light);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.package-card.featured {
+  border: 2px solid var(--bc-green);
+}
+
+.package-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: #f1f5f9;
+  color: var(--bc-black);
+}
+
+.package-card.featured .package-badge {
+  background: var(--bc-green-soft);
+  color: var(--bc-green-text);
+}
+
+.package-duration {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--bc-black);
+  margin-top: 10px;
+}
+
+.package-price {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--bc-black);
+  margin: 10px 0;
+}
+
+.package-card.featured .package-price {
+  color: var(--bc-green-text);
+}
+
+.package-price small {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--bc-text-muted);
+  margin-top: 3px;
+}
+
+.package-details {
+  font-size: 0.88rem;
+  color: var(--bc-text-muted);
+}
+
+/* ==========================================================================
+   BLOQUE 6: HORARIO TENTATIVO
+   ========================================================================== */
+.schedule-section {
+  background: var(--bc-gray-bg);
+  padding: 76px 0;
+  border-top: 1px solid var(--bc-border-light);
+}
+
+.schedule-title {
+  font-size: clamp(1.9rem, 3.8vw, 2.7rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-align: center;
+  color: var(--bc-black);
+  margin-bottom: 10px;
+}
+
+.schedule-subtitle {
+  text-align: center;
+  font-size: 0.94rem;
+  color: var(--bc-text-muted);
+  margin-bottom: 34px;
+}
+
+.schedule-wrap {
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.schedule-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+.schedule-table thead th {
+  text-align: left;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--bc-black);
+  background: #e9eef5;
+  padding: 14px 18px;
+}
+
+.schedule-table thead th:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+.schedule-table thead th:last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+.schedule-table tbody tr {
+  background: var(--bc-white);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.schedule-table tbody td {
+  padding: 16px 18px;
+  font-size: 0.9rem;
+  color: var(--bc-text-main);
+  vertical-align: middle;
+}
+
+.schedule-table tbody td:first-child {
+  font-weight: 800;
+  color: var(--bc-white);
+  background: var(--bc-black);
+  border-left: 4px solid var(--event-highlight);
+  border-radius: 10px 0 0 10px;
+  width: 170px;
+  white-space: nowrap;
+}
+
+.schedule-table tbody tr:nth-child(even) td:first-child {
+  background: #18181b;
+  border-left-color: var(--bc-green);
+}
+
+.schedule-table tbody td:last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+.schedule-cta {
+  text-align: center;
+  margin-top: 34px;
+}
+
+/* ==========================================================================
+   BLOQUE 7: PREGUNTAS FRECUENTES (2 COLUMNAS SOBRE NEGRO MATE)
+   ========================================================================== */
+.faq-section {
+  background: var(--bc-black);
+  color: var(--bc-white);
+  padding: 76px 0;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.faq-column {
+  background: var(--bc-white);
+  color: var(--bc-text-main);
+  border-radius: var(--radius-md);
+  padding: 10px 26px;
+  box-shadow: var(--shadow-md);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--bc-border-light);
+  padding: 18px 0;
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--bc-black);
+  cursor: pointer;
+}
+
+.faq-question:hover {
+  color: var(--bc-green-text);
+}
+
+.faq-icon {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1;
+  flex-shrink: 0;
+  color: var(--bc-green-text);
+}
+
+.faq-answer {
+  margin-top: 10px;
+  font-size: 0.91rem;
+  color: var(--bc-text-muted);
+  display: block;
+}
+
+.faq-item.collapsed .faq-answer {
+  display: none;
+}
+
+/* ==========================================================================
+   BLOQUE 8: CONTÁCTANOS
+   ========================================================================== */
+.contact-section {
+  background: var(--bc-black);
+  padding: 64px 0 92px;
+  border-top: 1px solid #1c1c20;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.35fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.contact-card {
+  background: var(--bc-white);
+  border-radius: var(--radius-md);
+  padding: 36px 32px;
+  box-shadow: var(--shadow-md);
+}
+
+.contact-info-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--bc-black);
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+
+.contact-info-desc {
+  font-size: 0.93rem;
+  color: var(--bc-text-muted);
+  margin-bottom: 24px;
+}
+
+.contact-meta-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.contact-meta-list li strong {
+  display: block;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--bc-green-text);
+  margin-bottom: 2px;
+}
+
+.contact-meta-list li span {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--bc-black);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--bc-black);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d4d4d8;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.93rem;
+  color: var(--bc-black);
+  background: #f8fafc;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--bc-green);
+  background: var(--bc-white);
+  box-shadow: 0 0 0 3px rgba(37, 223, 116, 0.16);
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+  color: var(--bc-text-muted);
+  margin: 4px 0;
+}
+
+.form-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--bc-green-text);
+}
+
+/* ==========================================================================
+   FOOTER Y BOTÓN FLOTANTE DE WHATSAPP
+   ========================================================================== */
+.footer {
+  background: #050505;
+  border-top: 1px solid #18181b;
+  color: #71717a;
+  padding: 28px 0;
+  font-size: 0.84rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer a {
+  color: #d4d4d8;
+  font-weight: 600;
+}
+
+.footer a:hover {
+  color: var(--bc-green);
+}
+
+.wa-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--bc-green);
+  color: var(--bc-white);
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 10px 26px rgba(37, 223, 116, 0.36);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.wa-float:hover {
+  background: var(--bc-green-hover);
+  transform: translateY(-2px);
+}
+
+.wa-float svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--bc-white);
+}
+
+/* ==========================================================================
+   RESPONSIVO
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .bento-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bento-location {
+    grid-column: 1 / -1;
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .includes-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .pillars-grid,
+  .packages-grid,
+  .intro-split,
+  .faq-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: var(--bc-black);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 24px 22px;
+    gap: 16px;
+    border-bottom: 1px solid var(--bc-border-dark);
+  }
+  .nav-links.open,
+  .navbar.menu-open .nav-links {
+    display: flex;
+  }
+  .bento-grid,
+  .bento-location,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .includes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .camp-hero {
+    padding: 64px 0 72px;
+  }
+  .wa-float {
+    right: 14px;
+    bottom: 14px;
+    padding: 10px 16px;
+    font-size: 0.85rem;
+  }
+}
