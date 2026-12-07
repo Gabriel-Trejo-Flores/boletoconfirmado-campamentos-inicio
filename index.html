@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campamentos Deportivos de Verano | Boleto Confirmado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- 1. HEADER DE LANDING INDEPENDIENTE (CON REGRESO A LA PÁGINA OFICIAL) -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="brand-wrap">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-ticket-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+          <span>boletoconfirmado</span>
+        </a>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-section-label">Campamentos</span>
+      </div>
+
+      <ul class="nav-menu">
+        <li><a href="#campamentos" class="nav-link">Programas</a></li>
+        <li><a href="#respaldo" class="nav-link">Respaldo</a></li>
+        <li>
+          <a href="https://boletoconfirmado.com" class="btn-back-official">
+            ← Ir a boletoconfirmado.com
+          </a>
+        </li>
+      </ul>
+
+      <button class="nav-toggle" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+
+  <!-- 2. HERO BLANCO LIMPIO -->
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="hero-pill-badge">Experiencias Internacionales · Verano</span>
+      <h1 class="hero-title">Vive los mejores campamentos deportivos</h1>
+      <p class="hero-subtitle">
+        Entrena en academias deportivas de prestigio internacional con la asesoría, logística y respaldo de Boleto Confirmado.
+      </p>
+
+      <!-- Barra elevada con categorías agrupadas (sin separar Tenis aparte) -->
+      <div class="filter-pill-bar">
+        <div class="filter-tabs" role="tablist" aria-label="Filtrar campamentos">
+          <button type="button" class="filter-tab active" data-filter="todos">Todos (3)</button>
+          <button type="button" class="filter-tab" data-filter="futbol">⚽ Fútbol</button>
+          <button type="button" class="filter-tab" data-filter="raqueta">🎾 Pádel y Tenis</button>
+        </div>
+        <a href="#campamentos" class="btn-bc-green">Explorar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. LOS 3 CAMPAMENTOS DESTACADOS (TARJETAS SIMÉTRICAS) -->
+  <section id="campamentos" class="camps-section">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <h2>Campamentos destacados</h2>
+          <p>Selecciona un programa para conocer sede, fechas, itinerario y opciones disponibles.</p>
+        </div>
+        <a href="#" class="section-link-right" data-wa-message="Hola, quiero información general sobre los 3 campamentos deportivos de verano.">
+          Solicitar asesoría →
+        </a>
+      </div>
+
+      <div class="camps-grid">
+
+        <!-- TARJETA 1: FC BARCELONA -->
+        <article class="camp-card" data-category="futbol">
+          <!-- Para agregar foto real: pon <img class="camp-cover" src="img/barcelona-cover.jpg" alt="FC Barcelona"> y añade la clase "has-photo" a .camp-visual -->
+          <div class="camp-visual theme-barcelona">
+            <div class="camp-visual-top">
+              <div class="date-pill-badge">
+                <span>JUN</span>
+                <strong>19 – 28</strong>
+              </div>
+              <span class="sport-chip">
+                <span class="sport-dot dot-barcelona"></span>
+                Fútbol · Barcelona
+              </span>
+            </div>
+            <div class="camp-visual-bottom">
+              <div class="academy-kicker">Barça Academy</div>
+              <h3>Clínica Residencial de Barcelona</h3>
+              <div class="camp-photo-hint">[Espacio para foto oficial de portada]</div>
+            </div>
+          </div>
+
+          <div class="camp-body">
+            <ul class="camp-specs">
+              <li><span>Sede</span><strong>Sede del FC Barcelona</strong></li>
+              <li><span>Duración</span><strong>10 días (19 al 28 de jun)</strong></li>
+              <li><span>Modalidad</span><strong>Residencial</strong></li>
+              <li><span>Edades</span><strong>De 10 a 16 años</strong></li>
+            </ul>
+
+            <div class="camp-footer">
+              <div class="camp-status-bar">
+                <span>Programa oficial</span>
+                <strong>Cotización personalizada</strong>
+              </div>
+              <!-- Al conectar la página de Barcelona, cambia href="#" por href="barcelona.html" y borra data-preview-* -->
+              <a
+                href="#"
+                class="btn-bc-dark"
+                data-preview-title="Clínica Residencial de Barcelona"
+                data-preview-status="Siguiente vista por aprobar"
+                data-preview-desc="Este botón abrirá la landing detallada de Barcelona (fechas, instalaciones, qué incluye, horario tentativo y preguntas frecuentes)."
+              >
+                Ver programa →
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- TARJETA 2: PAQUITO NAVARRO ACADEMY -->
+        <article class="camp-card" data-category="raqueta">
+          <!-- Para agregar foto real: pon <img class="camp-cover" src="img/paquito-cover.jpg" alt="Paquito Navarro Academy"> y añade "has-photo" a .camp-visual -->
+          <div class="camp-visual theme-paquito">
+            <div class="camp-visual-top">
+              <div class="date-pill-badge">
+                <span>VERANO</span>
+                <strong>5, 7 O 12 D</strong>
+              </div>
+              <span class="sport-chip">
+                <span class="sport-dot dot-paquito"></span>
+                Pádel · Madrid
+              </span>
+            </div>
+            <div class="camp-visual-bottom">
+              <div class="academy-kicker">Beyond the Game</div>
+              <h3>Paquito Navarro Academy</h3>
+              <div class="camp-photo-hint">[Espacio para foto oficial de portada]</div>
+            </div>
+          </div>
+
+          <div class="camp-body">
+            <ul class="camp-specs">
+              <li><span>Sede</span><strong>Ciudad de la Raqueta, Madrid</strong></li>
+              <li><span>Duración</span><strong>5, 7 o 12 días</strong></li>
+              <li><span>Modalidad</span><strong>Camp + Paquete Hotel</strong></li>
+              <li><span>Edades</span><strong>Por confirmar</strong></li>
+            </ul>
+
+            <div class="camp-footer">
+              <div class="camp-status-bar">
+                <span>Base academia + hotel</span>
+                <strong>Desde €700 / jugador</strong>
+              </div>
+              <!-- Al conectar la página de Paquito Navarro, cambia href="#" por href="paquito-navarro.html" y borra data-preview-* -->
+              <a
+                href="#"
+                class="btn-bc-dark"
+                data-preview-title="Paquito Navarro Academy · Summer Camp"
+                data-preview-status="En preparación"
+                data-preview-desc="Este botón abrirá la landing simétrica de Paquito Navarro Academy en Ciudad de la Raqueta (Madrid) con sus 3 duraciones y paquete de hotel."
+              >
+                Ver programa →
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- TARJETA 3: RAFA NADAL ACADEMY (SIN ASUMIR DEPORTE NI SEDE AÚN) -->
+        <article class="camp-card" data-category="raqueta">
+          <!-- Para agregar foto real: pon <img class="camp-cover" src="img/nadal-cover.jpg" alt="Rafa Nadal Academy"> y añade "has-photo" a .camp-visual -->
+          <div class="camp-visual theme-nadal">
+            <div class="camp-visual-top">
+              <div class="date-pill-badge">
+                <span>VERANO</span>
+                <strong>PRONTO</strong>
+              </div>
+              <span class="sport-chip">
+                <span class="sport-dot dot-nadal"></span>
+                Programa por confirmar
+              </span>
+            </div>
+            <div class="camp-visual-bottom">
+              <div class="academy-kicker">Summer Camp</div>
+              <h3>Rafa Nadal Academy</h3>
+              <div class="camp-photo-hint">[Espacio para foto oficial de portada]</div>
+            </div>
+          </div>
+
+          <div class="camp-body">
+            <ul class="camp-specs">
+              <li><span>Sede</span><strong>Por confirmar</strong></li>
+              <li><span>Duración</span><strong>Por confirmar</strong></li>
+              <li><span>Modalidad</span><strong>Por confirmar</strong></li>
+              <li><span>Edades</span><strong>Por confirmar</strong></li>
+            </ul>
+
+            <div class="camp-footer">
+              <div class="camp-status-bar">
+                <span>Estatus</span>
+                <strong>Próximamente</strong>
+              </div>
+              <a
+                href="#"
+                class="btn-bc-outline"
+                data-preview-title="Rafa Nadal Academy · Summer Camp"
+                data-preview-status="Próximamente"
+                data-preview-desc="Espacio reservado con la misma estructura simétrica. En cuanto se confirme el programa oficial, se habilitará toda la información y fechas."
+              >
+                Próximamente · Recibir aviso
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BLOQUE OSCURO OFICIAL (IDENTIDAD BOLETO CONFIRMADO) -->
+  <section id="respaldo" class="dark-brand-section">
+    <div class="container">
+      <div class="global-banner">
+        <h2>Reserva en línea desde <span class="text-green">cualquier parte del mundo.</span></h2>
+        <p class="lead">¡Organiza la experiencia deportiva de verano sin complicaciones!</p>
+        <p class="sublead">
+          Te acompañamos con información clara, <span class="text-green">paquetes a la medida</span> y atención directa en español.
+        </p>
+
+        <div class="payment-pills">
+          <div class="dark-pill-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+              <line x1="2" y1="10" x2="22" y2="10"></line>
+            </svg>
+            <span>Pagos seguros y verificados</span>
+          </div>
+
+          <div class="dark-pill-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21V7a2 2 0 012-2h14a2 2 0 012 2v14"></path>
+              <path d="M3 21h18M9 21v-4h6v4"></path>
+            </svg>
+            <span>Opciones con hospedaje y familiares</span>
+          </div>
+        </div>
+
+        <p class="global-footnote">Fácil, seguro y a tu manera.</p>
+      </div>
+
+      <div class="why-block">
+        <h2>¿Por qué elegir <span class="text-green">Boleto Confirmado</span>?</h2>
+        <div class="why-grid">
+          <div class="why-item">
+            <span class="why-check">✓</span>
+            <span>Programas deportivos internacionales en academias de primer nivel.</span>
+          </div>
+          <div class="why-item">
+            <span class="why-check">✓</span>
+            <span>Plataforma clara y simétrica para comparar fechas, sedes y modalidades fácilmente.</span>
+          </div>
+          <div class="why-item">
+            <span class="why-check">✓</span>
+            <span>Información transparente sobre instalaciones, itinerarios, edades y requisitos de viaje.</span>
+          </div>
+          <div class="why-item">
+            <span class="why-check">✓</span>
+            <span>Coordinación de hospedaje y opciones de viaje para jugadores y acompañantes familiares.</span>
+          </div>
+          <div class="why-item">
+            <span class="why-check">✓</span>
+            <span>Pagos seguros mediante proveedores de confianza y procesos claros de reservación.</span>
+          </div>
+          <div class="why-item">
+            <span class="why-check">✓</span>
+            <span>Atención personalizada antes, durante y después de tu inscripción.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026–2027 <strong>Boleto Confirmado</strong> · Campamentos Deportivos</div>
+      <div><a href="https://boletoconfirmado.com">← Regresar a boletoconfirmado.com</a></div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a href="#" class="wa-float" data-wa-message="Hola, me gustaría recibir información sobre los campamentos deportivos de verano.">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 3C8.83 3 3 8.83 3 16c0 2.31.61 4.56 1.76 6.54L3 29l6.66-1.74A12.92 12.92 0 0016 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.62c-1.97 0-3.9-.53-5.58-1.53l-.4-.24-3.95 1.03 1.05-3.85-.26-.41A10.56 10.56 0 015.38 16C5.38 10.14 10.14 5.38 16 5.38S26.62 10.14 26.62 16 21.86 26.62 16 26.62zm5.8-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.72.16-.21.32-.82 1.03-1.01 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.72-.98-2.36-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/>
+    </svg>
+    <span>Contáctanos</span>
+  </a>
+
+  <!-- MODAL DE VISTA PREVIA PARA REVISIÓN SOLO DEL INICIO -->
+  <div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button type="button" id="modalClose" class="modal-close" aria-label="Cerrar">×</button>
+      <span id="modalKicker" class="modal-kicker">Vista previa</span>
+      <h3 id="modalTitle">Programa</h3>
+      <p id="modalDesc">Descripción</p>
+      <div class="modal-actions">
+        <a id="modalWaBtn" href="#" target="_blank" rel="noopener" class="btn-bc-green">Consultar por WhatsApp</a>
+        <button type="button" class="btn-bc-outline" onclick="document.getElementById('previewModal').classList.remove('open')">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

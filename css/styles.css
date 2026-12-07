@@ -1,0 +1,926 @@
+/* ==========================================================================
+   BOLETO CONFIRMADO - LANDING INDEPENDIENTE DE CAMPAMENTOS (V3)
+   - Estructura de landing separada con regreso claro a boletoconfirmado.com
+   - Identidad oficial: negro mate (#0a0a0a), blanco (#ffffff), verde (#25df74)
+   - Colores representativos únicamente en el encabezado visual de cada tarjeta
+   ========================================================================== */
+
+:root {
+  /* Paleta base oficial Boleto Confirmado */
+  --bc-black: #0a0a0a;
+  --bc-surface-dark: #141414;
+  --bc-border-dark: #262626;
+  --bc-white: #ffffff;
+  --bc-gray-bg: #f8fafc;
+  --bc-border-light: #e5e7eb;
+  --bc-text-main: #0f172a;
+  --bc-text-muted: #52525b;
+  --bc-green: #25df74;
+  --bc-green-hover: #1ec966;
+  --bc-green-soft: #e9fdf1;
+  --bc-green-text: #0f6b36;
+  --bc-green-glow: 0 8px 24px rgba(37, 223, 116, 0.34);
+
+  /* Acentos representativos por campamento (solo en la cabecera de tarjeta) */
+  --camp-barca-bg: linear-gradient(135deg, #0b163d 0%, #1c327a 52%, #8e0c3c 100%);
+  --camp-barca-dot: #fdc52c;
+
+  --camp-paquito-bg: linear-gradient(135deg, #0b1938 0%, #163066 55%, #e84e1b 100%);
+  --camp-paquito-dot: #ff6b2b;
+
+  --camp-nadal-bg: linear-gradient(135deg, #0c1c36 0%, #154366 55%, #d96b27 100%);
+  --camp-nadal-dot: #f4a21c;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-pill: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 14px 34px rgba(15, 23, 42, 0.12);
+  --max-width: 1200px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bc-white);
+  color: var(--bc-text-main);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.text-green {
+  color: var(--bc-green);
+}
+
+/* ==========================================================================
+   1. NAVBAR INDEPENDIENTE CON REGRESO A BOLETOCONFIRMADO.COM
+   ========================================================================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bc-black);
+  color: var(--bc-white);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 20px;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.08rem;
+  letter-spacing: -0.3px;
+  color: var(--bc-white);
+}
+
+.brand-ticket-icon {
+  width: 28px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--bc-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-ticket-icon svg {
+  width: 15px;
+  height: 15px;
+  stroke: var(--bc-white);
+  stroke-width: 2.8;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.brand-section-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--bc-green);
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+}
+
+.nav-menu a.nav-link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #d4d4d8;
+  transition: color 0.2s ease;
+}
+
+.nav-menu a.nav-link:hover {
+  color: var(--bc-green);
+}
+
+.btn-back-official {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--bc-white);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-back-official:hover {
+  background: rgba(37, 223, 116, 0.14);
+  border-color: var(--bc-green);
+  color: var(--bc-green);
+}
+
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--bc-border-dark);
+  color: var(--bc-white);
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   2. HERO BLANCO MINIMALISTA
+   ========================================================================== */
+.hero {
+  background: var(--bc-white);
+  padding: 76px 0 50px;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.hero-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bc-green-soft);
+  color: var(--bc-green-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 18px;
+}
+
+.hero-pill-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bc-green);
+}
+
+.hero-title {
+  font-size: clamp(2.1rem, 4.6vw, 3.25rem);
+  font-weight: 800;
+  color: var(--bc-black);
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  margin-bottom: 14px;
+}
+
+.hero-subtitle {
+  font-size: clamp(0.98rem, 1.6vw, 1.08rem);
+  color: var(--bc-text-muted);
+  max-width: 600px;
+  margin: 0 auto 32px;
+}
+
+/* Barra elevada estilo píldora (sin separar Tenis aparte) */
+.filter-pill-bar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--bc-white);
+  border: 1px solid #eceef2;
+  border-radius: var(--radius-pill);
+  padding: 7px 7px 7px 10px;
+  box-shadow: var(--shadow-pill);
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.filter-tab {
+  border: none;
+  background: transparent;
+  color: var(--bc-text-muted);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.filter-tab:hover {
+  background: #f4f4f5;
+  color: var(--bc-black);
+}
+
+.filter-tab.active {
+  background: #111827;
+  color: var(--bc-white);
+}
+
+.btn-bc-green {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--bc-green);
+  color: #052e16;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 11px 24px;
+  border-radius: var(--radius-pill);
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--bc-green-glow);
+  transition: background 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.btn-bc-green:hover {
+  background: var(--bc-green-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(37, 223, 116, 0.42);
+}
+
+.btn-bc-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--bc-black);
+  color: var(--bc-white);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--bc-black);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.18s ease;
+}
+
+.btn-bc-dark:hover {
+  background: var(--bc-green);
+  border-color: var(--bc-green);
+  color: #052e16;
+  transform: translateY(-1px);
+}
+
+.btn-bc-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--bc-white);
+  color: var(--bc-text-main);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid #d4d4d8;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.btn-bc-outline:hover {
+  border-color: var(--bc-black);
+  background: #fafafa;
+}
+
+/* ==========================================================================
+   3. SECCIÓN DE LOS 3 CAMPAMENTOS DESTACADOS (SIMÉTRICOS)
+   ========================================================================== */
+.camps-section {
+  background: var(--bc-white);
+  padding: 20px 0 88px;
+}
+
+.section-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.section-header-row h2 {
+  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+  font-weight: 800;
+  color: var(--bc-black);
+  letter-spacing: -0.02em;
+}
+
+.section-header-row p {
+  font-size: 0.92rem;
+  color: var(--bc-text-muted);
+  margin-top: 4px;
+}
+
+.section-link-right {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--bc-text-main);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.section-link-right:hover {
+  color: var(--bc-green-text);
+}
+
+.camps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.camp-card {
+  background: var(--bc-white);
+  border: 1px solid var(--bc-border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.camp-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: #d1d5db;
+}
+
+.camp-card.hidden {
+  display: none;
+}
+
+/* Encabezado visual de la tarjeta (toque de color de cada academia) */
+.camp-visual {
+  position: relative;
+  height: 215px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--bc-white);
+  overflow: hidden;
+}
+
+.camp-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+.camp-visual img.camp-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.camp-visual.has-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0.25) 0%, rgba(10, 10, 10, 0.78) 100%);
+  z-index: 1;
+}
+
+.camp-visual.theme-barcelona { background: var(--camp-barca-bg); }
+.camp-visual.theme-paquito { background: var(--camp-paquito-bg); }
+.camp-visual.theme-nadal { background: var(--camp-nadal-bg); }
+
+.camp-visual-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.date-pill-badge {
+  background: var(--bc-white);
+  color: var(--bc-black);
+  border-radius: 14px;
+  padding: 6px 12px;
+  text-align: center;
+  line-height: 1.15;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  min-width: 72px;
+}
+
+.date-pill-badge span {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--bc-text-muted);
+}
+
+.date-pill-badge strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--bc-black);
+}
+
+.sport-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(10, 10, 10, 0.45);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--bc-white);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+}
+
+.sport-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.dot-barcelona { background: var(--camp-barca-dot); }
+.dot-paquito { background: var(--camp-paquito-dot); }
+.dot-nadal { background: var(--camp-nadal-dot); }
+
+.camp-visual-bottom {
+  position: relative;
+  z-index: 2;
+}
+
+.camp-visual-bottom .academy-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  opacity: 0.88;
+  margin-bottom: 3px;
+}
+
+.camp-visual-bottom h3 {
+  font-size: 1.28rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.camp-photo-hint {
+  font-size: 0.72rem;
+  opacity: 0.72;
+  margin-top: 4px;
+}
+
+.camp-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: 18px;
+}
+
+.camp-specs {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.camp-specs li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 0.87rem;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.camp-specs li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.camp-specs li span {
+  color: var(--bc-text-muted);
+  font-weight: 500;
+}
+
+.camp-specs li strong {
+  color: var(--bc-black);
+  font-weight: 700;
+  text-align: right;
+}
+
+.camp-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.camp-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bc-gray-bg);
+  border: 1px solid #eef2f6;
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 0.82rem;
+}
+
+.camp-status-bar span {
+  color: var(--bc-text-muted);
+}
+
+.camp-status-bar strong {
+  color: var(--bc-black);
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   4. SECCIÓN OSCURA OFICIAL ("¿POR QUÉ ELEGIR BOLETO CONFIRMADO?")
+   ========================================================================== */
+.dark-brand-section {
+  background: var(--bc-black);
+  color: var(--bc-white);
+  padding: 84px 0 92px;
+}
+
+.global-banner {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 68px;
+}
+
+.global-banner h2 {
+  font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  margin-bottom: 14px;
+}
+
+.global-banner .lead {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--bc-white);
+  margin-bottom: 6px;
+}
+
+.global-banner .sublead {
+  font-size: 0.92rem;
+  color: #a1a1aa;
+  margin-bottom: 28px;
+}
+
+.payment-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.dark-pill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bc-surface-dark);
+  border: 1px solid var(--bc-border-dark);
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--bc-white);
+}
+
+.dark-pill-chip svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--bc-green);
+}
+
+.global-footnote {
+  font-size: 0.88rem;
+  color: #a1a1aa;
+}
+
+.why-block {
+  max-width: 960px;
+  margin: 0 auto;
+  padding-top: 56px;
+  border-top: 1px solid #1f1f22;
+}
+
+.why-block h2 {
+  text-align: center;
+  font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 40px;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 48px;
+}
+
+.why-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: #e4e4e7;
+}
+
+.why-check {
+  color: var(--bc-green);
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   5. FOOTER Y BOTÓN FLOTANTE DE WHATSAPP
+   ========================================================================== */
+.footer {
+  background: #050505;
+  border-top: 1px solid #18181b;
+  color: #71717a;
+  padding: 28px 0;
+  font-size: 0.84rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer a {
+  color: #d4d4d8;
+  font-weight: 600;
+}
+
+.footer a:hover {
+  color: var(--bc-green);
+}
+
+.wa-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--bc-green);
+  color: var(--bc-white);
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 10px 26px rgba(37, 223, 116, 0.36);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.wa-float:hover {
+  background: var(--bc-green-hover);
+  transform: translateY(-2px);
+}
+
+.wa-float svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--bc-white);
+}
+
+/* ==========================================================================
+   6. MODAL DE VISTA PREVIA (MIENTRAS SE APRUEBA EL INICIO)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-box {
+  background: var(--bc-white);
+  border-radius: var(--radius-lg);
+  max-width: 460px;
+  width: 100%;
+  padding: 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--bc-border-light);
+  background: var(--bc-white);
+  color: var(--bc-text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.modal-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--bc-green-text);
+  background: var(--bc-green-soft);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 12px;
+}
+
+.modal-box h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--bc-black);
+  margin-bottom: 8px;
+}
+
+.modal-box p {
+  font-size: 0.92rem;
+  color: var(--bc-text-muted);
+  margin-bottom: 22px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   RESPONSIVO
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .camps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .brand-divider,
+  .brand-section-label {
+    display: none;
+  }
+  .nav-toggle {
+    display: inline-flex;
+  }
+  .nav-menu {
+    display: none;
+  }
+  .navbar.menu-open .nav-menu {
+    display: flex;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: var(--bc-black);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 24px 22px;
+    gap: 16px;
+    border-bottom: 1px solid var(--bc-border-dark);
+  }
+  .hero {
+    padding: 52px 0 38px;
+  }
+  .filter-pill-bar {
+    border-radius: 20px;
+    padding: 10px;
+    justify-content: center;
+  }
+  .camps-grid,
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+  .section-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .wa-float {
+    right: 14px;
+    bottom: 14px;
+    padding: 10px 16px;
+    font-size: 0.85rem;
+  }
+}
