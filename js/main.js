@@ -3,7 +3,9 @@
    Actualiza aquí el número de WhatsApp oficial antes de publicar.
    ========================================================================== */
 const CONFIG = {
-  whatsappNumber: "5210000000000" // Código país + número (sin + ni espacios)
+  // Pon aquí el WhatsApp oficial (código de país + número, sin + ni espacios)
+  // Ejemplo México: "5215512345678" | Ejemplo EE. UU.: "19561234567"
+  whatsappNumber: "525547000926"
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -19,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 2. Filtro de categoría en la barra elevada (Todos / Fútbol / Pádel y Tenis)
+  // 2. Filtro de categoría (Todos / Fútbol / Pádel y Tenis)
   const filterButtons = document.querySelectorAll(".filter-tab");
   const campCards = document.querySelectorAll(".camp-card");
 
@@ -50,8 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
     el.setAttribute("rel", "noopener noreferrer");
   });
 
-  // 4. Modal limpio de vista previa (para revisión solo del Inicio sin 404)
-  // Cuando conectes las landings internas, quita data-preview-title y pon href="barcelona.html", etc.
+  // 4. Modal "En construcción" mientras se conectan las landings internas
   const modal = document.getElementById("previewModal");
   const modalKicker = document.getElementById("modalKicker");
   const modalTitle = document.getElementById("modalTitle");
@@ -65,12 +66,10 @@ document.addEventListener("DOMContentLoaded", () => {
     trigger.addEventListener("click", (e) => {
       e.preventDefault();
       const title = trigger.getAttribute("data-preview-title");
-      const status = trigger.getAttribute("data-preview-status") || "Detalle del programa";
-      const desc = trigger.getAttribute("data-preview-desc");
 
-      if (modalKicker) modalKicker.textContent = status;
+      if (modalKicker) modalKicker.textContent = "En construcción";
       if (modalTitle) modalTitle.textContent = title;
-      if (modalDesc) modalDesc.textContent = desc;
+      if (modalDesc) modalDesc.textContent = "Sección en construcción. Próximamente disponible.";
       if (modalWaBtn) {
         modalWaBtn.setAttribute(
           "href",
