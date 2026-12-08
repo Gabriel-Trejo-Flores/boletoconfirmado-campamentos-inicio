@@ -1215,3 +1215,163 @@ a {
     font-size: 0.85rem;
   }
 }
+
+/* ==========================================================================
+   EXTRAS PARA FOTOS REALES Y LOGOTIPOS OFICIALES (COMPATIBLE CON LAS 3 LANDINGS)
+   ========================================================================== */
+.hero-academy-logo {
+  display: block;
+  max-height: 76px;
+  width: auto;
+  margin: 0 auto 22px;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35));
+}
+
+.bento-location-visual.has-photo {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+}
+
+.bento-location-visual.has-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.bento-location-visual.has-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 12, 24, 0.18) 0%, rgba(6, 12, 24, 0.78) 100%);
+  z-index: 1;
+}
+
+.bento-location-visual.has-photo .location-photo-badge {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  padding: 14px 16px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--bc-white);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.gallery-item.has-photo {
+  padding: 0;
+  justify-content: flex-end;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.gallery-item.has-photo img {
+  transition: transform 0.35s ease;
+}
+
+.gallery-item.has-photo:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-item.has-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0) 45%, rgba(10, 10, 10, 0.82) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.gallery-caption {
+  position: relative;
+  z-index: 2;
+  padding: 14px 16px;
+  width: 100%;
+}
+
+.gallery-caption strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--bc-white);
+  line-height: 1.2;
+}
+
+.gallery-caption span {
+  display: block;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.82);
+  margin-top: 2px;
+}
+
+.intro-photo-box.has-photo {
+  padding: 0;
+  justify-content: flex-end;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.intro-photo-box.has-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  transition: transform 0.35s ease;
+}
+
+.intro-photo-box.has-photo:hover img {
+  transform: scale(1.04);
+}
+
+.intro-photo-box.has-photo::before {
+  z-index: 3;
+}
+
+.intro-photo-box.has-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0) 52%, rgba(10, 10, 10, 0.86) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.intro-photo-caption {
+  position: relative;
+  z-index: 2;
+  padding: 16px;
+  width: 100%;
+}
+
+.intro-photo-caption strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--bc-white);
+  line-height: 1.2;
+}
+
+.intro-photo-caption span {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--bc-green);
+  margin-top: 3px;
+}
+
+@media (max-width: 768px) {
+  .hero-academy-logo {
+    max-height: 58px;
+  }
+}

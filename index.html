@@ -50,7 +50,7 @@
         Entrena en academias deportivas de prestigio internacional con la asesoría, logística y respaldo de Boleto Confirmado.
       </p>
 
-      <!-- Barra elevada con categorías agrupadas (sin separar Tenis aparte) -->
+      <!-- Barra elevada con categorías agrupadas -->
       <div class="filter-pill-bar">
         <div class="filter-tabs" role="tablist" aria-label="Filtrar campamentos">
           <button type="button" class="filter-tab active" data-filter="todos">Todos (3)</button>
@@ -79,7 +79,7 @@
 
         <!-- TARJETA 1: FC BARCELONA -->
         <article class="camp-card" data-category="futbol">
-          <!-- Para agregar foto real: pon <img class="camp-cover" src="img/barcelona-cover.jpg" alt="FC Barcelona"> y añade la clase "has-photo" a .camp-visual -->
+          <!-- Para agregar foto oficial: pon <img class="camp-cover" src="img/barcelona-cover.webp" alt="FC Barcelona"> y añade la clase "has-photo" a .camp-visual -->
           <div class="camp-visual theme-barcelona">
             <div class="camp-visual-top">
               <div class="date-pill-badge">
@@ -108,22 +108,21 @@
 
             <div class="camp-footer">
               <div class="camp-status-bar">
-                <span>Programa oficial</span>
-                <strong>Cotización personalizada</strong>
+                <span>Tarifas y paquetes</span>
+                <strong>Cotizar por WhatsApp</strong>
               </div>
-              <!-- Al conectar la página de Barcelona, cambia href="#" por href="barcelona.html" y borra data-preview-* -->
               <a href="barcelona.html" class="btn-bc-dark">Ver programa →</a>
             </div>
           </div>
         </article>
 
-        <!-- TARJETA 2: PAQUITO NAVARRO ACADEMY -->
+        <!-- TARJETA 2: PAQUITO NAVARRO ACADEMY (CON FOTO OFICIAL INTEGRADA) -->
         <article class="camp-card" data-category="raqueta">
-          <!-- Para agregar foto real: pon <img class="camp-cover" src="img/paquito-cover.jpg" alt="Paquito Navarro Academy"> y añade "has-photo" a .camp-visual -->
-          <div class="camp-visual theme-paquito">
+          <div class="camp-visual theme-paquito has-photo">
+            <img class="camp-cover" src="img/paquito-cover.webp" alt="Pistas de pádel en Ciudad de la Raqueta - Paquito Navarro Academy">
             <div class="camp-visual-top">
               <div class="date-pill-badge">
-                <span>VERANO</span>
+                <span>FECHAS</span>
                 <strong>Por confirmar</strong>
               </div>
               <span class="sport-chip">
@@ -134,7 +133,6 @@
             <div class="camp-visual-bottom">
               <div class="academy-kicker">Beyond the Game</div>
               <h3>Paquito Navarro Academy</h3>
-              <div class="camp-photo-hint">[Espacio para foto oficial de portada]</div>
             </div>
           </div>
 
@@ -148,22 +146,17 @@
 
             <div class="camp-footer">
               <div class="camp-status-bar">
-                <span>Base academia + hotel</span>
-                <strong>Desde €700 / jugador</strong>
+                <span>Tarifas y paquetes</span>
+                <strong>Cotizar por WhatsApp</strong>
               </div>
-              <!-- Al conectar la página de Paquito Navarro, cambia href="#" por href="paquito-navarro.html" y borra data-preview-* -->
-              <a
-                href="paquito-navarro.html"
-                class="btn-bc-dark">
-                Ver programa →
-              </a>
+              <a href="paquito-navarro.html" class="btn-bc-dark">Ver programa →</a>
             </div>
           </div>
         </article>
 
         <!-- TARJETA 3: RAFA NADAL ACADEMY -->
         <article class="camp-card" data-category="raqueta">
-          <!-- Para agregar foto real: pon <img class="camp-cover" src="img/nadal-cover.jpg" alt="Rafa Nadal Academy"> y añade "has-photo" a .camp-visual -->
+          <!-- Para agregar foto oficial: pon <img class="camp-cover" src="img/nadal-cover.webp" alt="Rafa Nadal Academy"> y añade "has-photo" a .camp-visual -->
           <div class="camp-visual theme-nadal">
             <div class="camp-visual-top">
               <div class="date-pill-badge">
@@ -282,20 +275,6 @@
     </svg>
     <span>Contáctanos</span>
   </a>
-
-  <!-- MODAL DE VISTA PREVIA PARA REVISIÓN SOLO DEL INICIO -->
-  <div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-box">
-      <button type="button" id="modalClose" class="modal-close" aria-label="Cerrar">×</button>
-      <span id="modalKicker" class="modal-kicker">Vista previa</span>
-      <h3 id="modalTitle">Programa</h3>
-      <p id="modalDesc">Descripción</p>
-      <div class="modal-actions">
-        <a id="modalWaBtn" href="#" target="_blank" rel="noopener" class="btn-bc-green">Consultar por WhatsApp</a>
-        <button type="button" class="btn-bc-outline" onclick="document.getElementById('previewModal').classList.remove('open')">Cerrar</button>
-      </div>
-    </div>
-  </div>
 
   <script src="js/main.js"></script>
 </body>
