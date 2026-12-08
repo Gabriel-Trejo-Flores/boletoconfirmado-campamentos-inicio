@@ -29,6 +29,7 @@
   --event-hero-bg: linear-gradient(135deg, #0b132b 0%, #1c2541 55%, #111827 100%);
   --event-accent: #25df74;
   --event-highlight: #0f172a;
+  --event-border: #25df74;
   --event-bar: linear-gradient(90deg, #25df74 0%, #16a34a 100%);
 
   --radius-sm: 10px;
@@ -45,23 +46,27 @@ body[data-theme="barcelona"] {
   --event-hero-bg: linear-gradient(135deg, #0b163d 0%, #182c6e 48%, #8e0c3c 100%);
   --event-accent: #fdc52c;
   --event-highlight: #a50044;
+  --event-border: #a50044;
   --event-bar: linear-gradient(90deg, #182c6e 0%, #a50044 65%, #fdc52c 100%);
 }
 
-/* --- ACENTOS REPRESENTATIVOS: PAQUITO NAVARRO (LISTO PARA SIGUIENTE ETAPA) --- */
+/* --- ACENTOS REPRESENTATIVOS: PAQUITO NAVARRO --- */
 body[data-theme="paquito"] {
   --event-hero-bg: linear-gradient(135deg, #0b1938 0%, #163066 55%, #e84e1b 100%);
   --event-accent: #ff7a3d;
   --event-highlight: #d94616;
+  --event-border: #e84e1b;
   --event-bar: linear-gradient(90deg, #0b1938 0%, #e84e1b 100%);
 }
 
-/* --- ACENTOS REPRESENTATIVOS: RAFA NADAL (LISTO PARA SIGUIENTE ETAPA) --- */
+/* --- ACENTOS REPRESENTATIVOS: RAFA NADAL ACADEMY (PALETA OFICIAL GUIDELINES) --- */
+/* Azul marino #001F63 (Pantone 2757 C) · Turquesa #4BE8CA (333 C) · Amarillo #F3F900 (3945 C) */
 body[data-theme="nadal"] {
-  --event-hero-bg: linear-gradient(135deg, #0c1c36 0%, #154366 55%, #d96b27 100%);
-  --event-accent: #f4a21c;
-  --event-highlight: #c25b1c;
-  --event-bar: linear-gradient(90deg, #0c1c36 0%, #d96b27 70%, #f4a21c 100%);
+  --event-hero-bg: linear-gradient(135deg, #00123d 0%, #001F63 58%, #106d72 100%);
+  --event-accent: #F3F900;
+  --event-highlight: #001F63;
+  --event-border: #4BE8CA;
+  --event-bar: linear-gradient(90deg, #001F63 0%, #4BE8CA 65%, #F3F900 100%);
 }
 
 *, *::before, *::after {
@@ -293,7 +298,6 @@ a {
   pointer-events: none;
 }
 
-/* Degradado sutil hacia negro en el borde inferior para unir con el bloque Bento */
 .camp-hero::after {
   content: "";
   position: absolute;
@@ -870,7 +874,7 @@ a {
   font-weight: 800;
   color: var(--bc-white);
   background: var(--bc-black);
-  border-left: 4px solid var(--event-highlight);
+  border-left: 4px solid var(--event-border);
   border-radius: 10px 0 0 10px;
   width: 170px;
   white-space: nowrap;
@@ -885,9 +889,17 @@ a {
   border-radius: 0 10px 10px 0;
 }
 
+.schedule-note {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--bc-text-muted);
+  max-width: 780px;
+  margin: 18px auto 0;
+}
+
 .schedule-cta {
   text-align: center;
-  margin-top: 34px;
+  margin-top: 32px;
 }
 
 /* ==========================================================================
