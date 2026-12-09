@@ -202,7 +202,7 @@ a {
    ========================================================================== */
 .hero {
   background: var(--bc-white);
-  padding: 76px 0 50px;
+  padding: 42px 0 28px;
   text-align: center;
 }
 
@@ -244,10 +244,10 @@ a {
 }
 
 .hero-subtitle {
-  font-size: clamp(0.98rem, 1.6vw, 1.08rem);
+  font-size: clamp(0.96rem, 1.5vw, 1.05rem);
   color: var(--bc-text-muted);
   max-width: 600px;
-  margin: 0 auto 32px;
+  margin: 0 auto 22px;
 }
 
 /* Barra elevada estilo píldora (sin separar Tenis aparte) */
@@ -370,7 +370,7 @@ a {
    ========================================================================== */
 .camps-section {
   background: var(--bc-white);
-  padding: 20px 0 88px;
+  padding: 26px 0 84px;
 }
 
 .section-header-row {
@@ -472,7 +472,7 @@ a {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(6, 12, 24, 0.28) 0%, rgba(6, 12, 24, 0.35) 42%, rgba(6, 12, 24, 0.86) 100%);
+  background: linear-gradient(180deg, rgba(6, 12, 24, 0.22) 0%, rgba(6, 12, 24, 0.42) 42%, rgba(6, 12, 24, 0.92) 100%);
   z-index: 1;
 }
 
@@ -938,74 +938,35 @@ a {
 }
 
 /* ==========================================================================
-   LOGOS OFICIALES EN PORTADAS DE TARJETAS + FRANJA FIJA DE ACADEMIAS
+   FRANJA SUPERIOR DE ACADEMIAS (VISIBLE EN LA PANTALLA PRINCIPAL)
    ========================================================================== */
-.camp-visual {
-  height: 235px;
+.academies-strip-top {
+  background: var(--bc-white);
+  padding: 4px 0 10px;
 }
 
-.camp-cover-logo {
-  display: block;
-  height: 44px;
-  max-width: 195px;
-  width: auto;
-  object-fit: contain;
-  object-position: left center;
-  margin-bottom: 10px;
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.55));
-}
-
-.camp-cover-logo.logo-wide {
-  height: 36px;
-  max-width: 215px;
-}
-
-.camp-cover-wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  margin-bottom: 8px;
-  font-size: 0.96rem;
-  font-weight: 800;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  color: var(--bc-white);
-  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-}
-
-.camp-cover-wordmark::before {
-  content: "";
-  width: 4px;
-  height: 22px;
-  border-radius: 4px;
-  background: var(--camp-barca-dot);
-}
-
-/* Franja fija de academias (entre Campamentos y Reserva en línea) */
-.academies-strip {
-  background: #111114;
-  border-top: 1px solid #1f1f24;
-  border-bottom: 1px solid #1f1f24;
-  padding: 36px 0;
+.academies-strip-box {
+  background: var(--bc-black);
+  border: 1px solid #1f1f24;
+  border-radius: 20px;
+  padding: 16px 22px 18px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.10);
 }
 
 .academies-strip-label {
   text-align: center;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1.6px;
+  letter-spacing: 1.5px;
   color: #a1a1aa;
-  margin-bottom: 22px;
+  margin-bottom: 12px;
 }
 
 .academies-strip-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  max-width: 920px;
-  margin: 0 auto;
+  gap: 12px;
 }
 
 .academy-logo-tile {
@@ -1013,33 +974,33 @@ a {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 88px;
-  padding: 18px 24px;
-  background: rgba(255, 255, 255, 0.03);
+  min-height: 68px;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.04);
   border: 1px solid #242429;
-  border-radius: 14px;
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 13px;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
 }
 
 .academy-logo-tile:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   border-color: var(--bc-green);
-  background: rgba(37, 223, 116, 0.06);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  background: rgba(37, 223, 116, 0.08);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
 }
 
 .academy-logo-tile img {
   max-height: 44px;
-  max-width: 195px;
+  max-width: 190px;
   width: auto;
   object-fit: contain;
-  opacity: 0.94;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  opacity: 0.95;
+  transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
 .academy-logo-tile img.logo-wide {
-  max-height: 34px;
-  max-width: 210px;
+  max-height: 30px;
+  max-width: 200px;
 }
 
 .academy-logo-tile:hover img {
@@ -1053,9 +1014,9 @@ a {
 
 .academy-wordmark-tile strong {
   display: block;
-  font-size: 1.02rem;
+  font-size: 0.98rem;
   font-weight: 800;
-  letter-spacing: 1.2px;
+  letter-spacing: 1.1px;
   text-transform: uppercase;
   color: var(--bc-white);
   line-height: 1.15;
@@ -1063,16 +1024,85 @@ a {
 
 .academy-wordmark-tile span {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   color: #a1a1aa;
-  margin-top: 4px;
-  letter-spacing: 0.4px;
+  margin-top: 3px;
+  letter-spacing: 0.3px;
+}
+
+/* ==========================================================================
+   LOGOS + NOMBRE DE ACADEMIA EN PORTADAS DE TARJETAS
+   ========================================================================== */
+.camp-visual {
+  height: 245px;
+}
+
+.camp-cover-logo {
+  display: block;
+  height: 52px;
+  max-width: 215px;
+  width: auto;
+  object-fit: contain;
+  object-position: left center;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.65));
+}
+
+.camp-cover-logo.logo-wide {
+  height: 34px;
+  max-width: 215px;
+  margin-bottom: 10px;
+}
+
+.camp-cover-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  margin-bottom: 8px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--bc-white);
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.camp-cover-wordmark::before {
+  content: "";
+  width: 4px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--camp-barca-dot);
+}
+
+.camp-visual-bottom h3 {
+  font-size: 1.24rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.camp-program-sub {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.84);
+  margin-top: 3px;
 }
 
 @media (max-width: 768px) {
+  .hero {
+    padding: 34px 0 22px;
+  }
+  .academies-strip-box {
+    padding: 14px 14px 16px;
+    border-radius: 16px;
+  }
   .academies-strip-grid {
     grid-template-columns: 1fr;
-    max-width: 340px;
+  }
+  .academy-logo-tile {
+    min-height: 58px;
   }
 }
