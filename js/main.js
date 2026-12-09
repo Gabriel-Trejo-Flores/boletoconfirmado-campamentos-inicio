@@ -130,4 +130,66 @@ document.addEventListener("DOMContentLoaded", () => {
       window.open(buildWaUrl(lines.join("\n")), "_blank", "noopener,noreferrer");
     });
   }
+ // 7. Visor fluido para expandir imágenes al dar clic (solo en bloques con foto real)
+  const photoTriggers = document.querySelectorAll(
+    ".gallery-item.has-photo, .intro-photo-box.has-photo, .bento-location-visual.has-photo"
+  );
+
+  if (photoTriggers.length > 0) {
+    const lightbox = document.createElement("div");
+    lightbox.className = "img-lightbox";
+    lightbox.setAttribute("role", "dialog");
+    lightbox.setAttribute("aria-modal", "true");
+    lightbox.innerHTML = `
+      <button type="button" class="img-lightbox-close" aria-label="Cerrar imagen">×</button>
+      <img src="" alt="">
+      <div class="img-lightbox-caption"></div>
+    `;
+    document.body.appendChild(lightbox);
+
+    const lbImg = lightbox.querySelector("img");
+    const lbCaption = lightbox.querySelector(".img-lightbox-caption");
+    const lbClose = lightbox.querySelector(".img-lightbox-close");
+
+    const openLightbox = (src, alt, caption) => {
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      lbImg.src = src;
+      lbImg.alt = alt;
+      lbCaption.textContent = caption;
+
+      if (scrollbarWidth > 0) {
+        document.body.style.paddingRight = `${scrollbarWidth}px`;
+      }
+      document.body.style.overflow = "hidden";
+
+      requestAnimationFrame(() => {
+        lightbox.classList.add("open");
+      });
+    };
+
+    const closeLightbox = () => {
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+      document.body.style.paddingRight = "";
+    };
+
+    photoTriggers.forEach((box) => {
+      box.addEventListener("click", () => {
+        const img = box.querySelector("img");
+        if (!img) return;
+        const title = box.querySelector("strong")?.textContent?.trim();
+        openLightbox(img.src, img.alt || "", title || img.alt || "");
+      });
+    });
+
+    lbClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightbox.classList.contains("open")) {
+        closeLightbox();
+      }
+    });
+  }
 });
