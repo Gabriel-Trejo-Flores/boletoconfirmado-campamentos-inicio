@@ -936,3 +936,143 @@ a {
     font-size: 0.85rem;
   }
 }
+
+/* ==========================================================================
+   LOGOS OFICIALES EN PORTADAS DE TARJETAS + FRANJA FIJA DE ACADEMIAS
+   ========================================================================== */
+.camp-visual {
+  height: 235px;
+}
+
+.camp-cover-logo {
+  display: block;
+  height: 44px;
+  max-width: 195px;
+  width: auto;
+  object-fit: contain;
+  object-position: left center;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.55));
+}
+
+.camp-cover-logo.logo-wide {
+  height: 36px;
+  max-width: 215px;
+}
+
+.camp-cover-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-bottom: 8px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--bc-white);
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.camp-cover-wordmark::before {
+  content: "";
+  width: 4px;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--camp-barca-dot);
+}
+
+/* Franja fija de academias (entre Campamentos y Reserva en línea) */
+.academies-strip {
+  background: #111114;
+  border-top: 1px solid #1f1f24;
+  border-bottom: 1px solid #1f1f24;
+  padding: 36px 0;
+}
+
+.academies-strip-label {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  color: #a1a1aa;
+  margin-bottom: 22px;
+}
+
+.academies-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.academy-logo-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 88px;
+  padding: 18px 24px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid #242429;
+  border-radius: 14px;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.academy-logo-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--bc-green);
+  background: rgba(37, 223, 116, 0.06);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.academy-logo-tile img {
+  max-height: 44px;
+  max-width: 195px;
+  width: auto;
+  object-fit: contain;
+  opacity: 0.94;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.academy-logo-tile img.logo-wide {
+  max-height: 34px;
+  max-width: 210px;
+}
+
+.academy-logo-tile:hover img {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+.academy-wordmark-tile {
+  text-align: center;
+}
+
+.academy-wordmark-tile strong {
+  display: block;
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--bc-white);
+  line-height: 1.15;
+}
+
+.academy-wordmark-tile span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #a1a1aa;
+  margin-top: 4px;
+  letter-spacing: 0.4px;
+}
+
+@media (max-width: 768px) {
+  .academies-strip-grid {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+  }
+}

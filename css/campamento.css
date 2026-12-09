@@ -1375,6 +1375,145 @@ a {
     max-height: 58px;
   }
 }
+
+/* ==========================================================================
+   EFECTO HOVER SUTIL EN TARJETAS DE PAQUETES (APLICA A LOS 3 CAMPAMENTOS)
+   ========================================================================== */
+.package-card {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.package-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--bc-green);
+  box-shadow: 0 0 0 1px var(--bc-green), 0 12px 28px rgba(37, 223, 116, 0.14);
+}
+
+.package-card.featured:hover {
+  box-shadow: 0 12px 28px rgba(37, 223, 116, 0.22);
+}
+
+/* ==========================================================================
+   SECCIÓN SOBRE LA ACADEMIA / HISTORIA (SIMÉTRICA EN LOS 3 CAMPAMENTOS)
+   ========================================================================== */
+.academy-story-section {
+  background: var(--bc-white);
+  padding: 76px 0;
+  border-top: 1px solid var(--bc-border-light);
+}
+
+.academy-story-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.academy-story-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--bc-green-text);
+  background: var(--bc-green-soft);
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 14px;
+}
+
+.academy-story-title {
+  font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+  font-weight: 800;
+  color: var(--bc-black);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.academy-story-copy p {
+  font-size: 0.96rem;
+  color: var(--bc-text-muted);
+  margin-bottom: 14px;
+}
+
+.academy-story-quote {
+  margin-top: 20px;
+  padding: 18px 20px;
+  background: var(--bc-gray-bg);
+  border-left: 4px solid var(--event-border);
+  border-radius: 0 12px 12px 0;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--bc-text-main);
+  line-height: 1.5;
+}
+
+.academy-story-quote span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--bc-text-muted);
+}
+
+.academy-stats-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.academy-stat-card {
+  background: var(--bc-black);
+  color: var(--bc-white);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.academy-stat-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--event-bar);
+}
+
+.academy-stat-value {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--bc-green);
+  letter-spacing: -0.02em;
+  min-width: 118px;
+  line-height: 1.1;
+}
+
+.academy-stat-text strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--bc-white);
+  margin-bottom: 2px;
+}
+
+.academy-stat-text span {
+  display: block;
+  font-size: 0.83rem;
+  color: #a1a1aa;
+  line-height: 1.38;
+}
+
 /* ==========================================================================
    VISOR DE IMÁGENES AL DAR CLIC (LIGHTBOX FLUIDO)
    ========================================================================== */
@@ -1467,17 +1606,20 @@ a {
   color: #052e16;
   transform: scale(1.06);
 }
-/* Efecto hover sutil en tarjetas de paquetes (aplica a los 3 campamentos) */
-.package-card {
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+@media (max-width: 1024px) {
+  .academy-story-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-.package-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--bc-green);
-  box-shadow: 0 0 0 1px var(--bc-green), 0 12px 28px rgba(37, 223, 116, 0.14);
-}
-
-.package-card.featured:hover {
-  box-shadow: 0 12px 28px rgba(37, 223, 116, 0.22);
+@media (max-width: 560px) {
+  .academy-stat-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .academy-stat-value {
+    min-width: 0;
+  }
 }

@@ -29,6 +29,7 @@
 
       <ul class="nav-menu">
         <li><a href="#campamentos" class="nav-link">Programas</a></li>
+        <li><a href="#academias" class="nav-link">Academias</a></li>
         <li><a href="#respaldo" class="nav-link">Respaldo</a></li>
         <li>
           <a href="https://boletoconfirmado.com" class="btn-back-official">
@@ -62,7 +63,7 @@
     </div>
   </section>
 
-  <!-- 3. LOS 3 CAMPAMENTOS DESTACADOS (TARJETAS SIMÉTRICAS) -->
+  <!-- 3. LOS 3 CAMPAMENTOS DESTACADOS (TARJETAS SIMÉTRICAS CON LOGOS EN PORTADA) -->
   <section id="campamentos" class="camps-section">
     <div class="container">
       <div class="section-header-row">
@@ -79,7 +80,7 @@
 
         <!-- TARJETA 1: FC BARCELONA -->
         <article class="camp-card" data-category="futbol">
-          <!-- Para agregar foto oficial: pon <img class="camp-cover" src="img/barcelona-cover.webp" alt="FC Barcelona"> y añade la clase "has-photo" a .camp-visual -->
+          <!-- Cuando llegue el material de Barcelona: pon <img class="camp-cover" src="img/barcelona-cover.webp" alt="FC Barcelona"> y añade "has-photo" a .camp-visual -->
           <div class="camp-visual theme-barcelona">
             <div class="camp-visual-top">
               <div class="date-pill-badge">
@@ -92,9 +93,10 @@
               </span>
             </div>
             <div class="camp-visual-bottom">
-              <div class="academy-kicker">Barça Academy</div>
+              <!-- Cuando llegue el logo oficial en blanco, reemplaza el div siguiente por: <img class="camp-cover-logo" src="img/barcelona-logo-blanco.png" alt="Barça Academy"> -->
+              <div class="camp-cover-wordmark">Barça Academy</div>
               <h3>Clínica Residencial de Barcelona</h3>
-              <div class="camp-photo-hint">[Espacio para foto oficial de portada]</div>
+              <div class="camp-photo-hint">[Espacio para foto y logo oficial]</div>
             </div>
           </div>
 
@@ -116,7 +118,7 @@
           </div>
         </article>
 
-        <!-- TARJETA 2: PAQUITO NAVARRO ACADEMY (CON FOTO OFICIAL INTEGRADA) -->
+        <!-- TARJETA 2: PAQUITO NAVARRO ACADEMY (FOTO + LOGO OFICIAL EN PORTADA) -->
         <article class="camp-card" data-category="raqueta">
           <div class="camp-visual theme-paquito has-photo">
             <img class="camp-cover" src="img/paquito-cover.webp" alt="Pistas de pádel en Ciudad de la Raqueta - Paquito Navarro Academy">
@@ -131,8 +133,8 @@
               </span>
             </div>
             <div class="camp-visual-bottom">
-              <div class="academy-kicker">Beyond the Game</div>
-              <h3>Paquito Navarro Academy</h3>
+              <img class="camp-cover-logo" src="img/paquito-logo-blanco.png" alt="Paquito Navarro Academy">
+              <h3>Summer Camp Madrid</h3>
             </div>
           </div>
 
@@ -154,7 +156,7 @@
           </div>
         </article>
 
-        <!-- TARJETA 3: RAFA NADAL ACADEMY (CON FOTO OFICIAL INTEGRADA) -->
+        <!-- TARJETA 3: RAFA NADAL ACADEMY (FOTO + LOGO OFICIAL EN PORTADA) -->
         <article class="camp-card" data-category="raqueta">
           <div class="camp-visual theme-nadal has-photo">
             <img class="camp-cover" src="img/nadal-cover.webp" alt="Pista cubierta de tenis y entrenamiento grupal en Rafa Nadal Academy Mallorca">
@@ -169,7 +171,7 @@
               </span>
             </div>
             <div class="camp-visual-bottom">
-              <div class="academy-kicker">Rafa Nadal Academy</div>
+              <img class="camp-cover-logo logo-wide" src="img/nadal-logo-blanco.png" alt="Rafa Nadal Academy">
               <h3>Summer Tennis Camp Junior</h3>
             </div>
           </div>
@@ -192,6 +194,30 @@
           </div>
         </article>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- 3.5. FRANJA FIJA CON LOGOS DE LAS ACADEMIAS -->
+  <section id="academias" class="academies-strip" aria-label="Academias y programas disponibles">
+    <div class="container">
+      <p class="academies-strip-label">Academias y programas disponibles</p>
+      <div class="academies-strip-grid">
+        <a href="barcelona.html" class="academy-logo-tile" title="Ver Clínica Residencial de Barcelona">
+          <!-- Cuando llegue el logo oficial en blanco, reemplaza el div siguiente por: <img src="img/barcelona-logo-blanco.png" alt="Barça Academy"> -->
+          <div class="academy-wordmark-tile">
+            <strong>Barça Academy</strong>
+            <span>Clínica Residencial · Barcelona</span>
+          </div>
+        </a>
+
+        <a href="paquito-navarro.html" class="academy-logo-tile" title="Ver Paquito Navarro Academy Summer Camp">
+          <img src="img/paquito-logo-blanco.png" alt="Paquito Navarro Academy">
+        </a>
+
+        <a href="rafa-nadal.html" class="academy-logo-tile" title="Ver Rafa Nadal Academy Summer Tennis Camp Junior 2027">
+          <img class="logo-wide" src="img/nadal-logo-blanco.png" alt="Rafa Nadal Academy">
+        </a>
       </div>
     </div>
   </section>
